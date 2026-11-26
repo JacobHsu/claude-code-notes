@@ -91,7 +91,7 @@
   </div>
 </header>
 <main id="list"><p class="empty">載入中…</p></main>
-<footer>標籤：<b>Skill</b> 內建 skill／<b>需方案</b> 限特定方案或額外計費／<b>已移除</b>。資料來源 <code>commands.json</code>。</footer>
+<footer>標籤：<b>Skill</b> 內建 skill／紫色標籤寫出限用方案或「另計費」，滑鼠移上去看說明／<b>已移除</b>。資料來源 <code>commands.json</code>。</footer>
 <script>
 (() => {
   const TYPES = [
@@ -101,7 +101,7 @@
     { id: 'cli', label: 'CLI' },
     { id: 'flag', label: '旗標' }
   ];
-  const TAG_LABEL = { skill: 'Skill', workflow: 'Workflow', plan: '需方案', removed: '已移除',
+  const TAG_LABEL = { skill: 'Skill', workflow: 'Workflow', removed: '已移除',
     deprecated: '已棄用', hidden: '隱藏', preview: '預覽', new: '新' };
   const $ = (id) => document.getElementById(id);
   let data = null, type = 'all';
@@ -137,6 +137,7 @@
           (c.args ? '<span class="args">' + hl(c.args, q) + '</span>' : '') +
           (c.aliases ? '<span class="alias">＝ ' + c.aliases.map((a) => hl(a, q)).join('、') + '</span>' : '') +
           tags.map((t) => '<span class="tag ' + esc(t) + '">' + esc(TAG_LABEL[t] || t) + '</span>').join('') +
+          (c.plan ? '<span class="tag plan" title="' + esc(c.planNote || c.plan) + '">' + esc(c.plan) + '</span>' : '') +
           '</div><div class="desc">' + hl(c.desc, q) + '</div></li>';
       }).join('') + '</ul></section>';
     }).join('');
