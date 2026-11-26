@@ -1,5 +1,7 @@
 # claude-code-notes
 
+**[Claude Code 指令速查](https://jacobhsu.github.io/claude-code-notes/)**：全部 slash 指令、CLI 子指令與旗標，點指令直接跳官方文件（資料在 [commands.json](commands.json)）
+
 
 CLAUDE.md handles permanent rules, memory manages learned patterns, session ensures continuity, context management boosts efficiency, and spec facilitates handovers.
 

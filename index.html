@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 指令速查</title>
+<style>
+  :root {
+    --bg: #faf9f7; --card: #ffffff; --text: #1f1e1c; --muted: #6b6862;
+    --line: #e6e3de; --accent: #c15f3c; --code-bg: #f3f1ed;
+    --t-skill: #2f6f4f; --t-plan: #7a4fb0; --t-removed: #a33; --t-other: #6b6862;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1a18; --card: #242320; --text: #ecebe8; --muted: #a29e97;
+      --line: #393731; --accent: #e08a65; --code-bg: #2e2c28;
+      --t-skill: #7cc49f; --t-plan: #b99be0; --t-removed: #e88; --t-other: #a29e97;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1a18; --card: #242320; --text: #ecebe8; --muted: #a29e97;
+    --line: #393731; --accent: #e08a65; --code-bg: #2e2c28;
+    --t-skill: #7cc49f; --t-plan: #b99be0; --t-removed: #e88; --t-other: #a29e97;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 12px 16px; }
+  .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 18px; margin: 0; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .meta a { color: inherit; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 1400px; margin: 10px auto 0; }
+  input[type=search] { flex: 1 1 260px; min-width: 0; padding: 7px 10px; font: inherit;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); }
+  input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+    color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .count { color: var(--muted); font-size: 12px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 16px; columns: 3 340px; column-gap: 16px; }
+  section { break-inside: avoid; background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 12px; margin: 0 0 16px; }
+  h2 { font-size: 13px; margin: 0 0 6px; color: var(--accent); letter-spacing: .02em; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 5px 0; border-top: 1px dashed var(--line); }
+  li:first-child { border-top: 0; }
+  .head { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
+  a.cmd { font: 600 13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--text);
+    background: var(--code-bg); padding: 0 5px; border-radius: 4px; text-decoration: none; word-break: break-all; }
+  a.cmd:hover { color: var(--accent); text-decoration: underline; }
+  .args, .alias { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); word-break: break-all; }
+  .tag { font-size: 11px; padding: 0 5px; border-radius: 4px; border: 1px solid currentColor; color: var(--t-other); }
+  .tag.skill, .tag.workflow { color: var(--t-skill); }
+  .tag.plan { color: var(--t-plan); }
+  .tag.removed, .tag.deprecated { color: var(--t-removed); }
+  .tag.new { color: #fff; background: var(--accent); border-color: var(--accent); }
+  li.removed a.cmd { text-decoration: line-through; opacity: .7; }
+  .desc { color: var(--text); font-size: 13px; margin-top: 1px; }
+  mark { background: #f6d58a; color: inherit; border-radius: 2px; }
+  .empty { color: var(--muted); padding: 24px 16px; text-align: center; column-span: all; }
+  footer { max-width: 1400px; margin: 0 auto; padding: 0 16px 24px; color: var(--muted); font-size: 12px; }
+  footer a { color: inherit; }
+  @media (max-width: 600px) { main { columns: 1; } }
+  @media print {
+    header .controls, footer { display: none; }
+    header { position: static; border: 0; padding: 0 0 6px; }
+    body { background: #fff; color: #000; font-size: 9.5px; }
+    main { columns: 3; padding: 0; column-gap: 10px; }
+    section { border-color: #ccc; padding: 6px 8px; margin-bottom: 8px; }
+    a.cmd { font-size: 9.5px; background: #eee; }
+    .desc { font-size: 9.5px; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Claude Code 指令速查</h1>
+    <span class="meta">資料更新：<span id="updated">—</span>・點指令跳到官方文件・
+      <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">Commands</a> /
+      <a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener">CLI reference</a></span>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="搜尋指令或中文說明…（按 / 聚焦）" aria-label="搜尋指令">
+    <div class="chips" id="chips" role="group" aria-label="類型篩選"></div>
+    <span class="count" id="count"></span>
+  </div>
+</header>
+<main id="list"><p class="empty">載入中…</p></main>
+<footer>標籤：<b>Skill</b> 內建 skill／<b>需方案</b> 限特定方案或額外計費／<b>已移除</b>。資料來源 <code>commands.json</code>。</footer>
+<script>
+(() => {
+  const TYPES = [
+    { id: 'all', label: '全部' },
+    { id: 'slash', label: 'Slash 指令' },
+    { id: 'skill', label: 'Skill' },
+    { id: 'cli', label: 'CLI' },
+    { id: 'flag', label: '旗標' }
+  ];
+  const TAG_LABEL = { skill: 'Skill', workflow: 'Workflow', plan: '需方案', removed: '已移除',
+    deprecated: '已棄用', hidden: '隱藏', preview: '預覽', new: '新' };
+  const $ = (id) => document.getElementById(id);
+  let data = null, type = 'all';
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fragment = (s) => encodeURIComponent(s).replace(/-/g, '%2D');
+  const docUrl = (c) => c.url || (data.sources[c.type] + '#:~:text=' + fragment(c.cmd));
+  const hl = (text, q) => {
+    const t = esc(text);
+    if (!q) return t;
+    const i = text.toLowerCase().indexOf(q);
+    if (i < 0) return t;
+    return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  };
+  const matches = (c, q) => {
+    if (type === 'skill' && !(c.tags || []).some((t) => t === 'skill' || t === 'workflow')) return false;
+    if (type !== 'all' && type !== 'skill' && c.type !== type) return false;
+    if (!q) return true;
+    return [c.cmd, c.args, c.desc, ...(c.aliases || [])].some((v) => v && v.toLowerCase().includes(q));
+  };
+
+  function render() {
+    const q = $('q').value.trim().toLowerCase();
+    let total = 0;
+    const html = data.categories.map((cat) => {
+      const items = data.commands.filter((c) => c.cat === cat.id && matches(c, q));
+      total += items.length;
+      if (!items.length) return '';
+      return '<section><h2>' + esc(cat.label) + '</h2><ul>' + items.map((c) => {
+        const tags = [...(c.new ? ['new'] : []), ...(c.tags || [])];
+        return '<li class="' + (tags.includes('removed') ? 'removed' : '') + '"><div class="head">' +
+          '<a class="cmd" href="' + esc(docUrl(c)) + '" target="_blank" rel="noopener">' + hl(c.cmd, q) + '</a>' +
+          (c.args ? '<span class="args">' + hl(c.args, q) + '</span>' : '') +
+          (c.aliases ? '<span class="alias">＝ ' + c.aliases.map((a) => hl(a, q)).join('、') + '</span>' : '') +
+          tags.map((t) => '<span class="tag ' + esc(t) + '">' + esc(TAG_LABEL[t] || t) + '</span>').join('') +
+          '</div><div class="desc">' + hl(c.desc, q) + '</div></li>';
+      }).join('') + '</ul></section>';
+    }).join('');
+    $('list').innerHTML = html || '<p class="empty">找不到符合「' + esc(q) + '」的指令</p>';
+    $('count').textContent = total + ' / ' + data.commands.length + ' 筆';
+  }
+
+  $('chips').innerHTML = TYPES.map((t) =>
+    '<button type="button" class="chip" data-type="' + t.id + '" aria-pressed="' + (t.id === type) + '">' + t.label + '</button>').join('');
+  $('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    type = b.dataset.type;
+    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+  $('q').addEventListener('input', () => data && render());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
+    else if (e.key === 'Escape' && document.activeElement === $('q')) { $('q').value = ''; render(); }
+  });
+
+  fetch('commands.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((d) => { data = d; $('updated').textContent = d.updated; render(); })
+    .catch((err) => {
+      $('list').innerHTML = '<p class="empty">無法載入 commands.json（' + esc(err.message) +
+        '）。本機預覽請用 <code>npx serve .</code> 或 <code>python -m http.server</code>，不要直接開檔案。</p>';
+    });
+})();
+</script>
+</body>
+</html>
