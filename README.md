@@ -36,3 +36,7 @@ You completed one feature yesterday and need to continue today. What’s the fas
 
 [claude-for-chrome](https://claude.com/claude-for-chrome)  
 `@browser` 開啟 http://localhost:5173，檢查頁面是否正常顯示，並查看 Console 是否有錯誤
+
+## Prompt
+
+把所有時好時壞的測試從根源修好，去看系統過去的失敗紀錄找問題。修徹底一點，每周固定檢查一次。
