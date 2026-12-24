@@ -39,4 +39,6 @@ You completed one feature yesterday and need to continue today. What’s the fas
 
 ## Prompt
 
-把所有時好時壞的測試從根源修好，去看系統過去的失敗紀錄找問題。修徹底一點，每周固定檢查一次。
+把所有時好時壞的測試從根源修好，去看系統過去的失敗紀錄找問題。修徹底一點，每周固定檢查一次。  
+給我最小起步步驟。  
+提醒我怎麼檢查品質。  
